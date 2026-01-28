@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Beneficios RRHH</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  padding: 30px;
+}
+button {
+  width: 320px;
+  padding: 15px;
+  margin: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+}
+.disponible {
+  background-color: #4CAF50;
+  color: white;
+}
+.usado {
+  background-color: #B0B0B0;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+<h2>Solicitud de Beneficios</h2>
+<p>Selecciona el beneficio que deseas solicitar.</p>
+
+<button id="entradaVIP" onclick="usar('entradaVIP')">Entrada VIP</button>
+<button id="salidaVIP" onclick="usar('salidaVIP')">Salida VIP</button>
+<button id="bienestar" onclick="usar('bienestar')">Día libre – Bienestar mental</button>
+<button id="cumple" onclick="usar('cumple')">Día libre – Cumpleaños</button>
+<button id="aniversario" onclick="usar('aniversario')">½ día libre – Aniversario</button>
+
+<p><small>*Sujeto a validación por RRHH</small></p>
+
+<script>
+const links = {
+  entradaVIP: "PEGA_AQUÍ_EL_LINK_DE_TU_FORM",
+  salidaVIP: "PEGA_AQUÍ_EL_LINK_DE_TU_FORM",
+  bienestar: "PEGA_AQUÍ_EL_LINK_DE_TU_FORM",
+  cumple: "PEGA_AQUÍ_EL_LINK_DE_TU_FORM",
+  aniversario: "PEGA_AQUÍ_EL_LINK_DE_TU_FORM"
+};
+
+const mes = new Date().getFullYear() + '-' + (new Date().getMonth()+1);
+
+function cargar() {
+  Object.keys(links).forEach(b => {
+    const btn = document.getElementById(b);
+    if (localStorage.getItem(b + mes)) {
+      btn.className = "usado";
+      btn.disabled = true;
+    } else {
+      btn.className = "disponible";
+    }
+  });
+}
+
+function usar(b) {
+  localStorage.setItem(b + mes, "usado");
+  window.open(links[b], "_blank");
+  cargar();
+}
+
+cargar();
+</script>
+</body>
+</html>
